@@ -37,14 +37,26 @@
     </tbody>
     <tfoot>
         <tr>
-            <td colspan="5" class="text-right"><h3><strong>Total ৳{{ $total }}</strong></h3></td>
+        @php 
+        
+        
+        $total = $total_price;
+        
+        Session::put('total',$total_price);
+        
+        @endphp
+            <td colspan="5" class="text-right"><h3><strong>Total ৳{{ $total_price }}</strong></h3></td>
         </tr>
         <tr>
             <td colspan="5" class="text-right">
                 <a href="{{ url('/menu') }}" class="btn btn-warning"><i class="fa fa-angle-left"></i> Continue Shopping</a>
                 <form style="display:inline" method="post" action="{{route('cart.checkout', $total)}}">
                     @csrf
+                    @if($total_price==0)
+                    <button class="btn btn-success" disabled>Checkout</button>
+                    @else
                     <button class="btn btn-success">Checkout</button>
+                    @endif
                 </form>
             </td>
         </tr>
